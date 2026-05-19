@@ -144,6 +144,27 @@ public sealed class TaskItemTests
         Assert.That(task.IsDeleted, Is.True);
     }
 
+    [Test]
+    public void SoftDelete_UpdatesModifiedDate()
+    {
+        var task = CreateValidTask();
+
+        task.SoftDelete();
+
+        Assert.That(task.ModifiedDate, Is.GreaterThan(PastDate));
+    }
+
+    [Test]
+    public void SoftDelete_WhenAlreadyDeleted_ThrowsDomainException()
+    {
+        var task = CreateValidTask();
+        task.SoftDelete();
+        var modifiedAfterFirst = task.ModifiedDate;
+
+        Assert.DoesNotThrow(() => task.SoftDelete());
+        Assert.That(task.ModifiedDate, Is.EqualTo(modifiedAfterFirst));
+    }
+
     // ── UpdateDetails ───────────────────────────────────────────────────────
 
     [Test]

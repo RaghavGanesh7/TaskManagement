@@ -91,7 +91,11 @@ public sealed class TaskItem
 
     public void SoftDelete()
     {
-        IsDeleted = true;
+        if (IsDeleted)
+            throw new DomainException("Task is already deleted.");
+
+        IsDeleted    = true;
+        ModifiedDate = DateTimeOffset.UtcNow;
     }
 
     private void EnsureNotDeleted()
