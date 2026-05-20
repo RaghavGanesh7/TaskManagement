@@ -1,3 +1,4 @@
+# Backend
 backend/**/bin
 backend/*/obj
 backend/*/TestResults
@@ -5,3 +6,16 @@ backend/.vs/
 backend/.vscode/
 backend/.claude/
 backend/TaskManagement.Api/appsettings.Development.json
+# Frontend
+frontend/TaskManagement.Web/node_modules/
+frontend/TaskManagement.Web/dist/
+# Logs
+frontend/TaskManagement.Web/logs
+# Editor directories and files
+frontend/TaskManagement.Web/.vscode/*
+frontend/TaskManagement.Web/.idea
+frontend/TaskManagement.Web/*.suo
+frontend/TaskManagement.Web/*.ntvs*
+frontend/TaskManagement.Web/*.njsproj
+frontend/TaskManagement.Web/*.sln
+frontend/TaskManagement.Web/*.sw?
