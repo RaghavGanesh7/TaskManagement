@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using TaskManagement.Api.Controllers;
@@ -319,6 +320,14 @@ public sealed class TasksControllerTests
         await _controller.Update(1, request, cts.Token);
 
         _serviceMock.Verify(s => s.UpdateAsync(1, request, cts.Token), Times.Once);
+    }
+
+    // ── Authorization ─────────────────────────────────────────────────────────
+
+    [Test]
+    public void TasksController_HasClassLevelAuthorizeAttribute()
+    {
+        Assert.That(Attribute.IsDefined(typeof(TasksController), typeof(AuthorizeAttribute)), Is.True);
     }
 
     // ── Delete: not found + CT ────────────────────────────────────────────────
