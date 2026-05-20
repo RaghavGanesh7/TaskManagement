@@ -124,7 +124,7 @@ export function TaskSummaryPanel({ open, onClose }: TaskSummaryPanelProps) {
               <div className={styles.section}>
                 <p className={styles.sectionTitle}>By Status</p>
                 <div className={styles.statGrid}>
-                  {STATUS_ORDER.map(({ key, label, color, bg }) => (
+                  {STATUS_ORDER.map(({ key, label, color }) => (
                     <div
                       key={key}
                       className={styles.statCard}

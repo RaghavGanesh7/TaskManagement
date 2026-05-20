@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { isApiError } from '@api/error';
 import styles from './ConfirmDialog.module.css';
 
@@ -23,6 +23,11 @@ export function ConfirmDialog({
   const [isPending, setIsPending] = useState(false);
   const [error, setError]         = useState<string | null>(null);
 
+  const handleClose = useCallback(() => {
+    setError(null);
+    onClose();
+  }, [onClose]);
+
   // Open / close the native dialog
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -34,14 +39,14 @@ export function ConfirmDialog({
     }
   }, [open]);
 
-  // Reset error when dialog opens; sync Escape-key close with parent
+  // Sync native dialog close events with the parent.
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open) setError(null);
-    dialog.addEventListener('close', onClose);
-    return () => dialog.removeEventListener('close', onClose);
-  }, [open, onClose]);
+
+    dialog.addEventListener('close', handleClose);
+    return () => dialog.removeEventListener('close', handleClose);
+  }, [handleClose]);
 
   function handleBackdropClick(e: React.MouseEvent<HTMLDialogElement>) {
     const rect = dialogRef.current?.getBoundingClientRect();
@@ -51,7 +56,7 @@ export function ConfirmDialog({
       e.clientX > rect.right ||
       e.clientY < rect.top   ||
       e.clientY > rect.bottom;
-    if (outside) onClose();
+    if (outside) handleClose();
   }
 
   async function handleConfirm() {
@@ -59,7 +64,7 @@ export function ConfirmDialog({
     setError(null);
     try {
       await onConfirm();
-      onClose();
+      handleClose();
     } catch (err) {
       setError(
         isApiError(err)
@@ -85,7 +90,7 @@ export function ConfirmDialog({
           type="button"
           className={styles.closeBtn}
           aria-label="Close"
-          onClick={onClose}
+          onClick={handleClose}
         >
           ✕
         </button>
@@ -105,7 +110,7 @@ export function ConfirmDialog({
           <button
             type="button"
             className={styles.cancelBtn}
-            onClick={onClose}
+            onClick={handleClose}
             disabled={isPending}
           >
             Cancel
