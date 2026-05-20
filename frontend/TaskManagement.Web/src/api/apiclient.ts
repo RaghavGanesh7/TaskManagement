@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { clearToken, getToken } from '../auth/authStore';
 import {
   taskResponseSchema,
   taskSummarySchema,
@@ -13,11 +14,23 @@ import { ApiError } from './error';
 
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '/api';
 
-async function request<T>(path: string, schema: z.ZodType<T>, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, schema: z.ZodType<T>, init?: RequestInit): Promise<T> {
+  const token = getToken();
   const res = await fetch(`${BASE_URL}${path}`, {
     ...init,
-    headers: { 'Content-Type': 'application/json', ...init?.headers },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...init?.headers,
+    },
   });
+
+  if (res.status === 401) {
+    clearToken();
+    window.dispatchEvent(new Event('auth:unauthorized'));
+    const body = await res.json().catch(() => ({ status: 401, title: 'Unauthorized', detail: '' }));
+    throw new ApiError(body);
+  }
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({
@@ -33,10 +46,22 @@ async function request<T>(path: string, schema: z.ZodType<T>, init?: RequestInit
 }
 
 async function requestVoid(path: string, init?: RequestInit): Promise<void> {
+  const token = getToken();
   const res = await fetch(`${BASE_URL}${path}`, {
     ...init,
-    headers: { 'Content-Type': 'application/json', ...init?.headers },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...init?.headers,
+    },
   });
+
+  if (res.status === 401) {
+    clearToken();
+    window.dispatchEvent(new Event('auth:unauthorized'));
+    const body = await res.json().catch(() => ({ status: 401, title: 'Unauthorized', detail: '' }));
+    throw new ApiError(body);
+  }
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({
