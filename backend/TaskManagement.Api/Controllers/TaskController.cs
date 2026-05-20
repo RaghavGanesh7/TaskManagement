@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TaskManagement.Application.Tasks.Dtos;
 using TaskManagement.Application.Tasks.Interfaces;
@@ -7,6 +8,7 @@ namespace TaskManagement.Api.Controllers;
 
 [ApiController]
 [Route("api/tasks")]
+[Authorize]
 public sealed class TasksController : ControllerBase
 {
     private readonly ITaskItemService _taskService;
