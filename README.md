@@ -1,7 +1,9 @@
 # Task Management
 
 Full-stack task management application with a .NET Web API backend, SQL Server data store, JWT authentication, and React frontend.
-
+<img width="1236" height="683" alt="image" src="https://github.com/user-attachments/assets/f40e9b3a-d7bc-4c5a-9185-0a6736b76dff" />
+<img width="1290" height="906" alt="image" src="https://github.com/user-attachments/assets/51d3d9f6-b002-43ea-8107-a40a10c422a6" />
+<img width="1281" height="920" alt="image" src="https://github.com/user-attachments/assets/ac23acdd-e0e3-42dc-83fd-7b931d40ce7b" />
 ## Project structure
 
 | Path | Description |
@@ -84,3 +86,6 @@ npm run lint
 2. The backend returns a JWT access token.
 3. The frontend stores the token and sends it as `Authorization: Bearer <token>` for task API requests.
 4. The backend rejects missing or invalid tokens with `401 Unauthorized`.
+
+
+
