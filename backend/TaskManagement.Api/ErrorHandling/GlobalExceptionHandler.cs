@@ -20,14 +20,17 @@ internal sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> log
             DomainException           => (StatusCodes.Status409Conflict,            "Domain Rule Violation"),
             ArgumentException         => (StatusCodes.Status400BadRequest,          "Bad Request"),
             KeyNotFoundException      => (StatusCodes.Status404NotFound,            "Not Found"),
-            InvalidOperationException => (StatusCodes.Status409Conflict,            "Conflict"),
             _                         => (StatusCodes.Status500InternalServerError, "Internal Server Error")
         };
+
+        var detail = status < StatusCodes.Status500InternalServerError
+            ? exception.Message
+            : "An unexpected error occurred. Please try again later.";
 
         var response = new ErrorResponse(
             Status:  status,
             Title:   title,
-            Detail:  exception.Message,
+            Detail:  detail,
             TraceId: httpContext.TraceIdentifier
         );
 

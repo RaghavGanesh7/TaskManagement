@@ -159,10 +159,8 @@ public sealed class TaskItemTests
     {
         var task = CreateValidTask();
         task.SoftDelete();
-        var modifiedAfterFirst = task.ModifiedDate;
 
-        Assert.DoesNotThrow(() => task.SoftDelete());
-        Assert.That(task.ModifiedDate, Is.EqualTo(modifiedAfterFirst));
+        Assert.Throws<DomainException>(() => task.SoftDelete());
     }
 
     // ── UpdateDetails ───────────────────────────────────────────────────────

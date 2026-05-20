@@ -15,7 +15,7 @@ public sealed class TaskItemRepository(TaskManagementDbContext dbContext) : ITas
         TaskPriority? priority,
         CancellationToken cancellationToken = default)
     {
-        IQueryable<TaskItem> query = dbContext.TaskItems.AsNoTracking().Where(task => !task.IsDeleted);;
+        IQueryable<TaskItem> query = dbContext.TaskItems.AsNoTracking().Where(task => !task.IsDeleted);
 
         if (status.HasValue)
         {
@@ -52,6 +52,7 @@ public sealed class TaskItemRepository(TaskManagementDbContext dbContext) : ITas
 
     public async Task UpdateAsync(TaskItem task, CancellationToken cancellationToken = default)
     {
+        //dbContext.TaskItems.Update(task); Uncomment if you want to use the Update method, but it's not necessary if the task is already being tracked by the context.
         await dbContext.SaveChangesAsync(cancellationToken);
     }
 
