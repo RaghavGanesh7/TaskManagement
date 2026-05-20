@@ -1,6 +1,21 @@
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 
+export const SAMPLE_USER = {
+  id: 1,
+  email: 'ALICE@EXAMPLE.COM',
+  displayName: 'Alice',
+  createdDate: '2024-01-01T00:00:00+00:00',
+  isActive: true,
+};
+
+export const SAMPLE_AUTH_RESPONSE = {
+  token: 'mock-jwt-token',
+  email: 'ALICE@EXAMPLE.COM',
+  displayName: 'Alice',
+  expiresAt: '2099-01-01T00:00:00+00:00',
+};
+
 export const SAMPLE_TASKS = [
   {
     id: 1,
@@ -47,6 +62,9 @@ export const handlers = [
     );
   }),
   http.delete('/api/tasks/:id', () => new HttpResponse(null, { status: 204 })),
+  http.post('/api/auth/login',    () => HttpResponse.json(SAMPLE_AUTH_RESPONSE)),
+  http.post('/api/auth/register', () => HttpResponse.json(SAMPLE_AUTH_RESPONSE, { status: 201 })),
+  http.get('/api/auth/me',        () => HttpResponse.json(SAMPLE_USER)),
 ];
 
 export const server = setupServer(...handlers);
