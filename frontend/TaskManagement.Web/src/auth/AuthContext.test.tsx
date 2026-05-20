@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { renderWithProviders } from '../test/utils';
 import { clearToken, getToken, setToken } from './authStore';
-import { useAuth } from './AuthContext';
+import { useAuth } from './useAuth';
 
 afterEach(() => {
   clearToken();

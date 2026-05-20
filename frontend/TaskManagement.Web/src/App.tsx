@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useAuth } from './auth/AuthContext';
+import { useAuth } from './auth/useAuth';
 import { useCurrentUser } from './hooks/useCurrentUser';
 import { LoginForm } from './components/LoginForm';
 import { TaskList } from './components/TaskList';
