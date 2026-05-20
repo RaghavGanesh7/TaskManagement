@@ -136,7 +136,7 @@ public sealed class TaskItemServiceTests
     }
 
     [Test]
-    public async Task GetByIdAsync_ExceptionMessageContainsId()
+    public void GetByIdAsync_ExceptionMessageContainsId()
     {
         _repoMock
             .Setup(r => r.GetByIdAsync(99, It.IsAny<CancellationToken>()))
@@ -407,7 +407,7 @@ public sealed class TaskItemServiceTests
     }
 
     [Test]
-    public async Task DeleteAsync_DoesNotCallRepositoryUpdate_WhenNotFound()
+    public void DeleteAsync_DoesNotCallRepositoryUpdate_WhenNotFound()
     {
         _repoMock.Setup(r => r.GetByIdAsync(99, It.IsAny<CancellationToken>())).ReturnsAsync((TaskItem?)null);
 
