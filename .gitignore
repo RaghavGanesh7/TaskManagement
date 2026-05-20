@@ -4,3 +4,4 @@ backend/*/TestResults
 backend/.vs/
 backend/.vscode/
 backend/.claude/
+backend/TaskManagement.Api/appsettings.Development.json
