@@ -18,6 +18,7 @@ dotnet test TaskManagement.sln --nologo
 
 # Run a single test project
 dotnet test TaskManagement.Domain.Tests --nologo
+dotnet test TaskManagement.Api.Tests --nologo
 
 # Run a single test by name filter
 dotnet test TaskManagement.Domain.Tests --filter "FullyQualifiedName~Constructor_WithEmptyTitle"
@@ -32,6 +33,7 @@ dotnet ef migrations add <MigrationName> --project TaskManagement.Infrastructure
 The API starts at `https://localhost:7xxx` with Swagger UI at `/swagger`.
 
 Database connection (SQL Server via Docker or localdb):
+
 ```
 Server=localhost,1433;Database=TaskManagementDb;User Id=sa;Password=admin@123;TrustServerCertificate=True
 ```
@@ -57,6 +59,7 @@ Domain → Application → Infrastructure
 **Soft delete** — `IsDeleted` flag. EF Core global query filter on `TaskManagementDbContext` excludes deleted rows automatically. The `DELETE /api/tasks/{id}` endpoint calls `SoftDelete()`, not a database delete.
 
 **Exception → HTTP mapping** — `GlobalExceptionHandler` (implements `IExceptionHandler`) maps domain exceptions:
+
 - `DomainValidationException` → 400
 - `DomainException` → 409
 - `KeyNotFoundException` → 404
