@@ -9,6 +9,8 @@ backend/TaskManagement.Api/appsettings.Development.json
 # Frontend
 frontend/TaskManagement.Web/node_modules/
 frontend/TaskManagement.Web/dist/
+frontend/TaskManagement.Web/.env
+frontend/TaskManagement.Web/.env.local
 # Logs
 frontend/TaskManagement.Web/logs
 # Editor directories and files
