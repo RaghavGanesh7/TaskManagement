@@ -10,6 +10,11 @@
   border: 0;
 }
 
+.rowActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
 .editBtn {
   height: 1.875rem;
   padding: 0 0.75rem;
@@ -28,6 +33,26 @@
 .editBtn:hover {
   background: #eff6ff;
   border-color: #93c5fd;
+}
+
+.deleteBtn {
+  height: 1.875rem;
+  padding: 0 0.75rem;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #dc2626;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.deleteBtn:hover {
+  background: #fef2f2;
+  border-color: #f87171;
 }
 
 .wrapper {

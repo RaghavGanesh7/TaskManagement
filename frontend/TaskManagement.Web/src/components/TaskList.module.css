@@ -20,6 +20,7 @@
   white-space: nowrap;
   flex-shrink: 0;
   margin-left: auto;
+  margin-bottom: 10px;
   transition: background 0.15s;
 }
 

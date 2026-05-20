@@ -62,11 +62,12 @@ interface TaskTableProps {
   isLoading: boolean;
   error: Error | null;
   onEdit?: (task: TaskResponse) => void;
+  onDelete?: (task: TaskResponse) => void;
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export function TaskTable({ tasks, isLoading, error, onEdit }: TaskTableProps) {
+export function TaskTable({ tasks, isLoading, error, onEdit, onDelete }: TaskTableProps) {
   if (error) {
     const title  = isApiError(error) ? error.title  : 'Something went wrong';
     const detail = isApiError(error) ? error.detail : error.message;
@@ -124,13 +125,22 @@ export function TaskTable({ tasks, isLoading, error, onEdit }: TaskTableProps) {
                 <td>{task.assignedTo || '—'}</td>
                 <td>{formatDate(task.modifiedDate)}</td>
                 <td>
-                  <button
-                    className={styles.editBtn}
-                    aria-label={`Edit ${task.title}`}
-                    onClick={() => onEdit?.(task)}
-                  >
-                    Edit
-                  </button>
+                  <div className={styles.rowActions}>
+                    <button
+                      className={styles.editBtn}
+                      aria-label={`Edit ${task.title}`}
+                      onClick={() => onEdit?.(task)}
+                    >
+                      Edit
+                    </button>
+                    <button
+                      className={styles.deleteBtn}
+                      aria-label={`Delete ${task.title}`}
+                      onClick={() => onDelete?.(task)}
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))

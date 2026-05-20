@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import type { TaskResponse } from '@schemas/task';
 import { useTasks } from '../hooks/useTasks';
+import { ConfirmDialog } from './ConfirmDialog';
 import { TaskFilters } from './TaskFilters';
 import { TaskFormModal } from './TaskFormModal';
 import { TaskTable } from './TaskTable';
 import styles from './TaskList.module.css';
 
 export function TaskList() {
-  const { tasks, isLoading, error, filters, setFilters } = useTasks();
+  const { tasks, isLoading, error, filters, setFilters, deleteTask } = useTasks();
+
+  // ── Create / edit modal ────────────────────────────────────────────────────
   const [modalOpen, setModalOpen]     = useState(false);
   const [editingTask, setEditingTask] = useState<TaskResponse | undefined>();
 
@@ -21,8 +24,21 @@ export function TaskList() {
     setModalOpen(true);
   }
 
-  function closeModal() {
-    setModalOpen(false);
+  // ── Delete confirm dialog ──────────────────────────────────────────────────
+  const [confirmTaskId, setConfirmTaskId] = useState<number | null>(null);
+  const taskToDelete = tasks.find((t) => t.id === confirmTaskId);
+
+  function openDeleteConfirm(task: TaskResponse) {
+    setConfirmTaskId(task.id);
+  }
+
+  function closeDeleteConfirm() {
+    setConfirmTaskId(null);
+  }
+
+  async function handleDeleteConfirm() {
+    if (confirmTaskId === null) return;
+    await deleteTask(confirmTaskId);
   }
 
   return (
@@ -39,9 +55,19 @@ export function TaskList() {
         isLoading={isLoading}
         error={error as Error | null}
         onEdit={openEdit}
+        onDelete={openDeleteConfirm}
       />
 
-      <TaskFormModal open={modalOpen} onClose={closeModal} task={editingTask} />
+      <TaskFormModal open={modalOpen} onClose={() => setModalOpen(false)} task={editingTask} />
+
+      <ConfirmDialog
+        open={confirmTaskId !== null}
+        onClose={closeDeleteConfirm}
+        onConfirm={handleDeleteConfirm}
+        title="Delete Task"
+        message={`Are you sure you want to delete "${taskToDelete?.title ?? ''}"? This action cannot be undone.`}
+        confirmLabel="Delete"
+      />
     </section>
   );
 }
