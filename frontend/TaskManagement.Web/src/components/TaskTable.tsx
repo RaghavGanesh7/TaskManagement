@@ -34,6 +34,7 @@ function SkeletonRow() {
       <td>
         <div className={`${styles.skeletonCell} ${styles.skeletonShort}`} />
       </td>
+      <td />
     </tr>
   );
 }
@@ -43,7 +44,7 @@ function SkeletonRow() {
 function EmptyState() {
   return (
     <tr>
-      <td colSpan={5}>
+      <td colSpan={6}>
         <div className={styles.empty}>
           <div className={styles.emptyIcon} aria-hidden="true">📋</div>
           <p className={styles.emptyTitle}>No tasks found</p>
@@ -60,11 +61,12 @@ interface TaskTableProps {
   tasks: TaskResponse[];
   isLoading: boolean;
   error: Error | null;
+  onEdit?: (task: TaskResponse) => void;
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export function TaskTable({ tasks, isLoading, error }: TaskTableProps) {
+export function TaskTable({ tasks, isLoading, error, onEdit }: TaskTableProps) {
   if (error) {
     const title  = isApiError(error) ? error.title  : 'Something went wrong';
     const detail = isApiError(error) ? error.detail : error.message;
@@ -90,6 +92,7 @@ export function TaskTable({ tasks, isLoading, error }: TaskTableProps) {
             <th scope="col">Priority</th>
             <th scope="col">Assigned To</th>
             <th scope="col">Modified</th>
+            <th scope="col"><span className={styles.srOnly}>Actions</span></th>
           </tr>
         </thead>
         <tbody>
@@ -120,6 +123,15 @@ export function TaskTable({ tasks, isLoading, error }: TaskTableProps) {
                 </td>
                 <td>{task.assignedTo || '—'}</td>
                 <td>{formatDate(task.modifiedDate)}</td>
+                <td>
+                  <button
+                    className={styles.editBtn}
+                    aria-label={`Edit ${task.title}`}
+                    onClick={() => onEdit?.(task)}
+                  >
+                    Edit
+                  </button>
+                </td>
               </tr>
             ))
           )}
