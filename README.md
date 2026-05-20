@@ -1,13 +1,13 @@
 # Task Management
 
-Full-stack task management application with a .NET Web API backend, SQL Server data store, and React frontend.
+Full-stack task management application with a .NET Web API backend, SQL Server data store, JWT authentication, and React frontend.
 
 ## Project structure
 
 | Path | Description |
 |------|-------------|
-| `backend/` | .NET 8 Web API, application/domain/infrastructure projects, EF Core migrations, tests |
-| `frontend/` | React + Vite + TypeScript SPA ([frontend README](frontend/README.md)) |
+| `backend/` | .NET 8 Web API, JWT auth, application/domain/infrastructure projects, EF Core migrations, tests |
+| `frontend/` | React + Vite + TypeScript SPA with login/register flow ([frontend README](frontend/README.md)) |
 
 ## Prerequisites
 
@@ -28,6 +28,8 @@ dotnet run --project TaskManagement.Api
 
 - API: [http://localhost:5296](http://localhost:5296)
 - Swagger: [http://localhost:5296/swagger](http://localhost:5296/swagger)
+
+Set a strong `Jwt:SecretKey` in local/user secrets or environment-specific config before running outside local development.
 
 ## Frontend setup
 
@@ -60,15 +62,25 @@ dotnet test TaskManagement.sln --nologo
 **Frontend** — from `frontend/TaskManagement.Web/`:
 
 ```bash
+npm run test:run
 npm run build
 npm run lint
 ```
 
 ## Features
 
+- Register and sign in with JWT bearer authentication
+- Protected task API endpoints
 - List tasks with status and priority filters
 - Create, edit, and soft-delete tasks
 - Priority visual indicators
 - Task summary grouped by status and priority
 - Global API exception handling
 - EF Core Code First migrations and seed data
+
+## Auth flow
+
+1. Register or sign in through the React app.
+2. The backend returns a JWT access token.
+3. The frontend stores the token and sends it as `Authorization: Bearer <token>` for task API requests.
+4. The backend rejects missing or invalid tokens with `401 Unauthorized`.

@@ -1,13 +1,17 @@
-# Task Management
+# Backend
 
-Full-stack task management system: .NET 8 Web API backend and React frontend (in progress).
+.NET 8 Web API for the Task Management application. The API uses Clean Architecture, EF Core with SQL Server, soft-delete task records, and JWT bearer authentication.
 
 ## Repository layout
 
 | Path | Description |
 |------|-------------|
-| [`backend/`](backend/) | .NET solution (`TaskManagement.sln`) — API, application, domain, infrastructure, tests |
-| `frontend/` | React SPA *(coming soon)* |
+| `TaskManagement.Api/` | Controllers, Swagger, CORS, JWT authentication, global error handling |
+| `TaskManagement.Application/` | Task and auth services, DTOs, repository interfaces |
+| `TaskManagement.Domain/` | Rich domain entities, enums, domain exceptions |
+| `TaskManagement.Infrastructure/` | EF Core DbContext, repositories, JWT/password infrastructure, migrations |
+| `TaskManagement.Api.Tests/` | API/application service tests |
+| `TaskManagement.Domain.Tests/` | Domain tests |
 
 ## Prerequisites
 
@@ -38,6 +42,20 @@ cp backend/TaskManagement.Api/appsettings.Development.example.json \
 
 Edit `DefaultConnection` in `appsettings.Development.json` — set `User Id`, `Password`, and server if needed.
 
+Also configure `Jwt` settings:
+
+```json
+{
+  "Jwt": {
+    "Issuer": "TaskManagementApi",
+    "Audience": "TaskManagementClient",
+    "SecretKey": "dev-secret-key-min-32-chars-long!!"
+  }
+}
+```
+
+Use a strong secret outside local development. Do not commit production secrets.
+
 ### 3. Database migrations
 
 From `backend/`:
@@ -46,7 +64,7 @@ From `backend/`:
 dotnet ef database update --project TaskManagement.Infrastructure --startup-project TaskManagement.Api
 ```
 
-This creates `TaskManagementDb` and applies the initial migration (includes 10 seed tasks).
+This creates `TaskManagementDb`, applies migrations, creates the `AppUsers` table, and loads the task seed data.
 
 ### 4. Run the API
 
@@ -72,6 +90,16 @@ dotnet test TaskManagement.sln --nologo
 
 ## API endpoints
 
+Auth endpoints:
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/api/auth/register` | Create a user and return a JWT |
+| `POST` | `/api/auth/login` | Authenticate and return a JWT |
+| `GET` | `/api/auth/me` | Return the current authenticated user |
+
+Task endpoints require `Authorization: Bearer <token>`:
+
 | Method | Path | Description |
 |--------|------|-------------|
 | `GET` | `/api/tasks` | List tasks (optional `?status=` & `?priority=`) |
@@ -81,10 +109,39 @@ dotnet test TaskManagement.sln --nologo
 | `DELETE` | `/api/tasks/{id}` | Soft-delete task |
 | `GET` | `/api/tasks/summary` | Task counts by status and priority (raw SQL) |
 
-## Frontend
+## Authentication
 
-The React app will live under `frontend/` and call the API at `http://localhost:5296` during local development. Setup instructions will be added when the UI is in place.
+Register a user:
+
+```bash
+curl -i -X POST http://localhost:5296/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "test@example.com",
+    "displayName": "Test User",
+    "password": "password123"
+  }'
+```
+
+Use the returned token:
+
+```bash
+curl -i http://localhost:5296/api/auth/me \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+```
+
+Validation failures use the shared error response shape:
+
+```json
+{
+  "status": 400,
+  "title": "Validation Error",
+  "detail": "The Password field must be a string with a minimum length of 8 and a maximum length of 128.",
+  "traceId": "..."
+}
+```
 
 ## Further documentation
 
-- [`CLAUDE.md`](CLAUDE.md) — architecture notes and commands for AI-assisted development
+- [`../README.md`](../README.md) — full project setup
+- [`../frontend/README.md`](../frontend/README.md) — frontend setup and API integration
