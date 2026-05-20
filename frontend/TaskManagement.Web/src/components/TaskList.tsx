@@ -4,6 +4,7 @@ import { useTasks } from '../hooks/useTasks';
 import { ConfirmDialog } from './ConfirmDialog';
 import { TaskFilters } from './TaskFilters';
 import { TaskFormModal } from './TaskFormModal';
+import { TaskSummaryPanel } from './TaskSummaryPanel';
 import { TaskTable } from './TaskTable';
 import styles from './TaskList.module.css';
 
@@ -28,23 +29,25 @@ export function TaskList() {
   const [confirmTaskId, setConfirmTaskId] = useState<number | null>(null);
   const taskToDelete = tasks.find((t) => t.id === confirmTaskId);
 
-  function openDeleteConfirm(task: TaskResponse) {
-    setConfirmTaskId(task.id);
-  }
-
-  function closeDeleteConfirm() {
-    setConfirmTaskId(null);
-  }
+  function openDeleteConfirm(task: TaskResponse) { setConfirmTaskId(task.id); }
+  function closeDeleteConfirm()                   { setConfirmTaskId(null);  }
 
   async function handleDeleteConfirm() {
     if (confirmTaskId === null) return;
     await deleteTask(confirmTaskId);
   }
 
+  // ── Summary panel ──────────────────────────────────────────────────────────
+  const [summaryOpen, setSummaryOpen] = useState(false);
+
   return (
     <section aria-label="Task list">
       <div className={styles.toolbar}>
-        <TaskFilters filters={filters} onChange={setFilters} />
+        <TaskFilters
+          filters={filters}
+          onChange={setFilters}
+          onShowSummary={() => setSummaryOpen(true)}
+        />
         <button className={styles.newTaskBtn} onClick={openCreate}>
           + New Task
         </button>
@@ -68,6 +71,8 @@ export function TaskList() {
         message={`Are you sure you want to delete "${taskToDelete?.title ?? ''}"? This action cannot be undone.`}
         confirmLabel="Delete"
       />
+
+      <TaskSummaryPanel open={summaryOpen} onClose={() => setSummaryOpen(false)} />
     </section>
   );
 }

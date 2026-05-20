@@ -5,9 +5,10 @@ import styles from './TaskFilters.module.css';
 interface TaskFiltersProps {
   filters: TaskFilters;
   onChange: (filters: TaskFilters) => void;
+  onShowSummary?: () => void;
 }
 
-export function TaskFilters({ filters, onChange }: TaskFiltersProps) {
+export function TaskFilters({ filters, onChange, onShowSummary }: TaskFiltersProps) {
   function handleStatusChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const value = e.target.value;
     onChange({
@@ -54,6 +55,11 @@ export function TaskFilters({ filters, onChange }: TaskFiltersProps) {
           <option value={TaskPriority.Critical}>Critical</option>
         </select>
       </div>
+      {onShowSummary && (
+        <button className={styles.summaryBtn} onClick={onShowSummary}>
+          📊 Summary
+        </button>
+      )}
     </div>
   );
 }
