@@ -7,6 +7,7 @@ public sealed class TaskManagementDbContext(DbContextOptions<TaskManagementDbCon
     : DbContext(options)
 {
     public DbSet<TaskItem> TaskItems => Set<TaskItem>();
+    public DbSet<AppUser>  AppUsers  => Set<AppUser>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(TaskManagementDbContext).Assembly);
