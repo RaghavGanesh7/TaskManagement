@@ -72,6 +72,18 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 });
+// Refuse to start outside Development with a missing or placeholder signing key:
+// the committed appsettings.json value is public, so tokens signed with it could be forged.
+var jwtSecretKey = builder.Configuration["Jwt:SecretKey"];
+if (!builder.Environment.IsDevelopment() &&
+    (string.IsNullOrWhiteSpace(jwtSecretKey) ||
+     jwtSecretKey.StartsWith("REPLACE", StringComparison.OrdinalIgnoreCase) ||
+     Encoding.UTF8.GetByteCount(jwtSecretKey) < 32))
+{
+    throw new InvalidOperationException(
+        "Jwt:SecretKey must be configured (e.g. via the Jwt__SecretKey environment variable) with a strong secret of at least 32 bytes.");
+}
+
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
